@@ -240,10 +240,8 @@ html[data-theme="dark"] .aurora-blob {
   100% { opacity: 0; transform: translateY(-12px) scale(0.96); }
 }
 
-/* App Shell tối ưu màn hình 1920x1080 */
+/* App Shell tối ưu màn hình 1920x1080 (không đặt z-index trên .app-shell để tránh giam stacking context của sidebar trên mobile) */
 .app-shell {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   min-height: 100vh;
@@ -253,6 +251,9 @@ html[data-theme="dark"] .aurora-blob {
    SIDEBAR ĐIỀU HƯỚNG
    ========================================================================== */
 .sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   background: var(--bg-elevated);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -261,8 +262,6 @@ html[data-theme="dark"] .aurora-blob {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  position: sticky;
-  top: 0;
   height: 100vh;
   overflow-y: auto;
 }
@@ -603,6 +602,8 @@ html[data-theme="dark"] .aurora-blob {
    MAIN CONTENT & HERO BANNER (Tối ưu 1920x1080)
    ========================================================================== */
 .main-content {
+  position: relative;
+  z-index: 1;
   padding: 28px 44px 72px;
   max-width: 1440px;
   width: 100%;
@@ -1832,7 +1833,11 @@ details.coverage-box summary {
    MOBILE / IPHONE (< 768px)
    ========================================================================== */
 @media (max-width: 767px) {
-  html, body {
+  html {
+    overflow-x: visible;
+  }
+
+  body {
     overflow-x: clip;
   }
 
@@ -1914,15 +1919,15 @@ details.coverage-box summary {
     flex-shrink: 0;
   }
 
-  /* Nền mờ (z-index: 900) nằm dưới ngăn kéo Sidebar (z-index: 1000) */
+  /* Nền tối (z-index: 900, tắt backdrop-filter để tránh lỗi làm mờ đè lớp của WebKit/Safari iOS) nằm dưới Sidebar (z-index: 1000) */
   .sidebar-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 900;
-    background: rgba(15, 23, 42, 0.48);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1953,14 +1958,15 @@ details.coverage-box summary {
     height: 100vh;
     height: 100dvh;
     z-index: 1000;
+    isolation: isolate;
     transform: translate3d(-105%, 0, 0);
     transition: transform 0.28s var(--ease-spring);
-    padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
     background: var(--surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-right: 1px solid var(--border-strong);
-    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.26);
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.3);
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;

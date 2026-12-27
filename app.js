@@ -1042,9 +1042,11 @@
   const mobileMenuBtn = document.getElementById("btn-mobile-menu");
   const sidebarCloseBtn = document.getElementById("btn-sidebar-close");
 
+  const mobileMq = window.matchMedia("(max-width: 767px)");
+
   function syncSidebarMount() {
     if (!sidebarEl || !appShellEl) return;
-    if (window.innerWidth < 768) {
+    if (mobileMq.matches) {
       if (sidebarEl.parentElement !== document.body) {
         if (sidebarBackdrop && sidebarBackdrop.parentElement === document.body) {
           sidebarBackdrop.insertAdjacentElement("afterend", sidebarEl);
@@ -1078,18 +1080,16 @@
   });
   sidebarCloseBtn?.addEventListener("click", closeMobileSidebar);
   sidebarBackdrop?.addEventListener("click", closeMobileSidebar);
-  document.addEventListener(
+  sidebarBackdrop?.addEventListener(
     "touchmove",
     (e) => {
-      if (!document.body.classList.contains("sidebar-open")) return;
-      if (sidebarEl && sidebarEl.contains(e.target)) return;
       e.preventDefault();
     },
     { passive: false }
   );
   window.addEventListener("resize", () => {
     syncSidebarMount();
-    if (window.innerWidth >= 768) closeMobileSidebar();
+    if (!mobileMq.matches) closeMobileSidebar();
   });
   syncSidebarMount();
 
