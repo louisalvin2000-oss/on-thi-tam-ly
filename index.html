@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ôn thi Tâm lý học Quản lý</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hiệu ứng nền Aurora nhẹ tạo cảm hứng học tập -->
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Toast điểm thưởng / thông báo nhanh -->
+  <div id="xp-toast-container" class="xp-toast-container" aria-live="polite"></div>
+
+  <!-- Thanh điều hướng gọn cho điện thoại (< 768px) -->
+  <header class="mobile-topbar" aria-label="Thanh tiêu đề di động">
+    <button
+      type="button"
+      id="btn-mobile-menu"
+      class="mobile-menu-btn"
+      aria-label="Mở menu chọn chương"
+      aria-expanded="false"
+      aria-controls="app-sidebar"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-topbar-title">
+      <span class="mobile-app-name">Tâm lý học Quản lý</span>
+      <span class="mobile-active-label" id="mobile-active-label">Chương 1</span>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar điều hướng bên trái -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Danh mục chương ôn tập">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path>
+            <path d="M9 21h6"></path>
+            <path d="M10 9h4"></path>
+            <path d="M12 7v4"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Tâm lý học Quản lý</h1>
+          <p class="brand-sub">Bài giảng 2015 · Không gian ôn thi</p>
+        </div>
+        <button type="button" id="btn-sidebar-close" class="sidebar-close-btn" aria-label="Đóng menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thẻ động lực học tập: XP & Chuỗi đúng -->
+      <div class="gamer-hud" id="sidebar-hud" aria-label="Thành tích học tập">
+        <div class="hud-chip hud-xp" title="Điểm tích lũy khi thuộc thẻ và trả lời đúng">
+          <span class="hud-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <div class="hud-val" id="hud-xp-val">0 XP</div>
+            <div class="hud-lbl">Điểm tích lũy</div>
+          </div>
+        </div>
+        <div class="hud-chip hud-streak" title="Kỷ lục chuỗi trả lời đúng liên tiếp">
+          <span class="hud-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="hud-val" id="hud-streak-val">0 câu</div>
+            <div class="hud-lbl">Chuỗi kỷ lục</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Các chương giáo trình">
+        <div class="nav-label">Lộ trình 5 chương</div>
+        <div id="chapter-nav" class="nav-list"></div>
+      </nav>
+
+      <nav class="nav-section nav-divider" aria-label="Chế độ tổng hợp">
+        <div class="nav-label">Đấu trường tổng ôn</div>
+        <button type="button" id="nav-combined" class="nav-item nav-combined">
+          <div class="nav-combined-inner">
+            <span class="nav-combined-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </span>
+            <div class="nav-combined-body">
+              <div class="nav-item-top">
+                <span class="nav-item-title">Ôn tổng hợp</span>
+                <span class="nav-badge" id="combined-count">0 thẻ · 0 câu</span>
+              </div>
+              <div class="nav-item-meta">Gộp toàn bộ chương đã nạp · Có trộn đề</div>
+            </div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-actions">
+          <button type="button" id="btn-theme-toggle" class="btn-theme" aria-label="Chuyển chế độ Sáng hoặc Tối">
+            <span id="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label">Chế độ Tối</span>
+          </button>
+          <button type="button" id="btn-reset-progress" class="btn-text-danger" title="Xóa dữ liệu đã lưu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            <span>Đặt lại</span>
+          </button>
+        </div>
+        <p class="footer-note">Tự động lưu tiến độ trên trình duyệt (localStorage)</p>
+      </div>
+    </aside>
+
+    <!-- Khu vực nội dung chính -->
+    <main class="main-content" id="main-content">
+      <header class="hero-header" id="page-header">
+        <div class="hero-copy">
+          <div class="eyebrow" id="page-eyebrow">Chương 1</div>
+          <h2 class="page-title" id="page-title">Đang tải...</h2>
+          <p class="page-meta" id="page-meta"></p>
+        </div>
+        <div class="header-stats" id="header-stats"></div>
+      </header>
+
+      <!-- Thanh 4 Tab dạng Pill hiện đại -->
+      <div class="tabs-bar" id="tabs-bar" role="tablist" aria-label="Chế độ ôn tập">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="summary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Tổng hợp &amp; So sánh</span>
+          <span class="tab-count" id="tab-count-summary"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>Flashcard</span>
+          <span class="tab-count" id="tab-count-flashcard"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Trắc nghiệm</span>
+          <span class="tab-count" id="tab-count-quiz"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="essay">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Tự luận / Tình huống</span>
+          <span class="tab-count" id="tab-count-essay"></span>
+        </button>
+      </div>
+
+      <!-- Nội dung từng tab -->
+      <section id="tab-panel" class="tab-panel" role="tabpanel"></section>
+    </main>
+  </div>
+
+  <!-- Khởi tạo mảng dữ liệu toàn cục trước khi nạp các file chương (không dùng fetch/JSON) -->
+  <script>
+    window.QUIZ_DATA = [];
+    window.TEXTBOOK_CHAPTERS = [
+      { id: "chuong1", number: 1, title: "Tổng quan về tâm lý học quản lý", tocPages: "9–19 (PDF 6–16)" },
+      { id: "chuong2", number: 2, title: "Các hiện tượng tâm lý cá nhân", tocPages: "20–39 (PDF 17+)" },
+      { id: "chuong3", number: 3, title: "Tâm lý người lao động trong quản lý", tocPages: "40–61" },
+      { id: "chuong4", number: 4, title: "Những hiện tượng tâm lý xã hội phổ biến trong tập thể", tocPages: "62–82" },
+      { id: "chuong5", number: 5, title: "Tâm lý người lãnh đạo trong quản lý", tocPages: "83–103" }
+    ];
+  </script>
+
+  <!-- Nhúng dữ liệu từng chương bằng thẻ script -->
+  <script src="data/chuong1.js"></script>
+  <script src="data/chuong2.js"></script>
+  <script src="data/chuong3.js"></script>
+  <script src="data/chuong4.js"></script>
+  <script src="data/chuong5.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

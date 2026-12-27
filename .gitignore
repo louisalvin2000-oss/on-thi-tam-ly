@@ -1,0 +1,5 @@
+# Ignore local agent/skills and source documents
+.agent/
+*.pdf
+*.docx
+~$*
