@@ -211,7 +211,7 @@ html[data-theme="dark"] .aurora-blob {
   position: fixed;
   top: 22px;
   right: 26px;
-  z-index: 999;
+  z-index: 1200;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1853,7 +1853,7 @@ details.coverage-box summary {
     gap: 12px;
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: 800;
     padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
     background: var(--bg-elevated);
     backdrop-filter: blur(18px);
@@ -1914,29 +1914,34 @@ details.coverage-box summary {
     flex-shrink: 0;
   }
 
-  /* Nền mờ & ngăn kéo Sidebar trượt từ bên trái */
+  /* Nền mờ (z-index: 900) nằm dưới ngăn kéo Sidebar (z-index: 1000) */
   .sidebar-backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: rgba(15, 23, 42, 0.45);
+    z-index: 900;
+    background: rgba(15, 23, 42, 0.48);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
   }
 
   .sidebar-backdrop.open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 
+  /* Xóa stacking context & overflow trên thẻ cha để không kẹt fixed trên Safari iOS */
   .app-shell {
+    position: static;
+    z-index: auto;
+    overflow: visible;
     display: block;
     width: 100%;
-    overflow-x: clip;
   }
 
   .sidebar {
@@ -1947,19 +1952,25 @@ details.coverage-box summary {
     width: min(86vw, 330px);
     height: 100vh;
     height: 100dvh;
-    z-index: 60;
-    transform: translateX(-104%);
+    z-index: 1000;
+    transform: translate3d(-105%, 0, 0);
     transition: transform 0.28s var(--ease-spring);
-    padding: calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
     background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-right: 1px solid var(--border-strong);
-    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.22);
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.26);
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    pointer-events: auto;
   }
 
   .sidebar.open {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   .brand {
@@ -2010,6 +2021,9 @@ details.coverage-box summary {
 
   /* Nội dung chính gọn gàng, có lề hai bên an toàn */
   .main-content {
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
     padding: 14px calc(14px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     width: 100%;
     max-width: 100%;

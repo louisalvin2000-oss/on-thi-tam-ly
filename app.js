@@ -1035,16 +1035,33 @@
     renderPanel();
   }
 
-  // ---- Mobile Sidebar Drawer ----
+  // ---- Mobile Sidebar Drawer (tách ra trực tiếp dưới <body> trên mobile để tránh lỗi stacking context Safari iOS) ----
+  const appShellEl = document.querySelector(".app-shell");
   const sidebarEl = document.getElementById("app-sidebar");
   const sidebarBackdrop = document.getElementById("sidebar-backdrop");
   const mobileMenuBtn = document.getElementById("btn-mobile-menu");
   const sidebarCloseBtn = document.getElementById("btn-sidebar-close");
 
+  function syncSidebarMount() {
+    if (!sidebarEl || !appShellEl) return;
+    if (window.innerWidth < 768) {
+      if (sidebarEl.parentElement !== document.body) {
+        if (sidebarBackdrop && sidebarBackdrop.parentElement === document.body) {
+          sidebarBackdrop.insertAdjacentElement("afterend", sidebarEl);
+        } else {
+          document.body.appendChild(sidebarEl);
+        }
+      }
+    } else if (sidebarEl.parentElement !== appShellEl) {
+      appShellEl.insertBefore(sidebarEl, appShellEl.firstChild);
+    }
+  }
+
   function openMobileSidebar() {
+    syncSidebarMount();
+    document.body.classList.add("sidebar-open");
     sidebarEl?.classList.add("open");
     sidebarBackdrop?.classList.add("open");
-    document.body.classList.add("sidebar-open");
     mobileMenuBtn?.setAttribute("aria-expanded", "true");
   }
 
@@ -1061,9 +1078,20 @@
   });
   sidebarCloseBtn?.addEventListener("click", closeMobileSidebar);
   sidebarBackdrop?.addEventListener("click", closeMobileSidebar);
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!document.body.classList.contains("sidebar-open")) return;
+      if (sidebarEl && sidebarEl.contains(e.target)) return;
+      e.preventDefault();
+    },
+    { passive: false }
+  );
   window.addEventListener("resize", () => {
+    syncSidebarMount();
     if (window.innerWidth >= 768) closeMobileSidebar();
   });
+  syncSidebarMount();
 
   // ---- Global Events ----
 
